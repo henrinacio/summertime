@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="VehicleManagement.Core/VehicleManagement.Core.csproj" />
+  <Project Path="VehicleManagement.Data/VehicleManagement.Data.csproj" />
+  <Project Path="VehicleManagement.Tests/VehicleManagement.Tests.csproj" />
+  <Project Path="VehicleManagement.UI/VehicleManagement.UI.csproj" />
+</Solution>
