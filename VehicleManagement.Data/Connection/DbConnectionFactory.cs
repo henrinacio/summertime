@@ -18,7 +18,7 @@ namespace VehicleManagement.Data.Connection
 
         public NpgsqlConnection CreateConnection()
         {
-            return _dataSource.OpenConnection();
+            return _dataSource.CreateConnection();
         }
     }
 }
