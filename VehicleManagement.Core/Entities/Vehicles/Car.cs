@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using VehicleManagement.Core.Enums;
+﻿using VehicleManagement.Core.Enums;
 
 namespace VehicleManagement.Core.Entities.Vehicles
 {

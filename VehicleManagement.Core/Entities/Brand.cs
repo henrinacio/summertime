@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VehicleManagement.Core.Entities
+﻿namespace VehicleManagement.Core.Entities
 {
     public class Brand
     {

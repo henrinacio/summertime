@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using VehicleManagement.Core.Entities;
+﻿using VehicleManagement.Core.Entities;
 
 namespace VehicleManagement.Core.Interfaces
 {
