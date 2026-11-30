@@ -205,26 +205,26 @@ namespace VehicleManagement.Data.Repositories
 
         private static BusinessException MapPostgresExceptionToBusinessException(PostgresException exception)
         {
-            var message = exception.ConstraintName switch
+            var (code, message) = exception.ConstraintName switch
             {
-                "uq_vehicle_license_plate" => "A vehicle with this license plate already exists.",
-                "ck_vehicle_license_plate_format" => "License plate must follow the format ABC1234 or ABC1D23.",
-                "ck_vehicle_model_not_blank" => "Model is required.",
-                "ck_vehicle_type" => "Invalid vehicle type.",
-                "ck_vehicle_doors" => "Number of doors is required for cars and must be greater than zero.",
-                "ck_vehicle_engine_capacity" => "Engine capacity is required for motorcycles and must be greater than zero.",
-                "ck_vehicle_load_capacity" => "Load capacity is required for trucks and must be greater than zero.",
-                "fk_vehicle_brand" => "The selected brand does not exist.",
+                "uq_vehicle_license_plate" => (BusinessErrorCode.VehicleLicensePlateDuplicate, "A vehicle with this license plate already exists."),
+                "ck_vehicle_license_plate_format" => (BusinessErrorCode.VehicleLicensePlateInvalidFormat, "License plate must follow the format ABC1234 or ABC1D23."),
+                "ck_vehicle_model_not_blank" => (BusinessErrorCode.VehicleModelRequired, "Model is required."),
+                "ck_vehicle_type" => (BusinessErrorCode.VehicleTypeInvalid, "Invalid vehicle type."),
+                "ck_vehicle_doors" => (BusinessErrorCode.VehicleDoorsInvalid, "Number of doors is required for cars and must be greater than zero."),
+                "ck_vehicle_engine_capacity" => (BusinessErrorCode.VehicleEngineCapacityInvalid, "Engine capacity is required for motorcycles and must be greater than zero."),
+                "ck_vehicle_load_capacity" => (BusinessErrorCode.VehicleLoadCapacityInvalid, "Load capacity is required for trucks and must be greater than zero."),
+                "fk_vehicle_brand" => (BusinessErrorCode.VehicleBrandNotFound, "The selected brand does not exist."),
                 _ => exception.SqlState switch
                 {
-                    PostgresErrorCodes.CheckViolation => "Year must be between 1950 and the current year.",
-                    PostgresErrorCodes.NotNullViolation => "A required field is missing.",
-                    PostgresErrorCodes.StringDataRightTruncation => "A text field is too long.",
-                    _ => "A database error occurred. Please try again."
+                    PostgresErrorCodes.CheckViolation => (BusinessErrorCode.VehicleYearOutOfRange, "Year must be between 1950 and the current year."),
+                    PostgresErrorCodes.NotNullViolation => (BusinessErrorCode.RequiredFieldMissing, "A required field is missing."),
+                    PostgresErrorCodes.StringDataRightTruncation => (BusinessErrorCode.TextTooLong, "A text field is too long."),
+                    _ => (BusinessErrorCode.Unknown, "A database error occurred. Please try again.")
                 }
             };
 
-            return new BusinessException(message, exception);
+            return new BusinessException(code, message, exception);
         }
     }
 }

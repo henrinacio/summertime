@@ -1,13 +1,19 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using VehicleManagement.Core.Enums;
 
 namespace VehicleManagement.Core.Exceptions
 {
     public class BusinessException : Exception
     {
-        public BusinessException(string message) : base(message) { }
+        public BusinessErrorCode ErrorCode { get; }
+
+        public BusinessException(BusinessErrorCode errorCode, string message) : base(message) 
+        {
+            ErrorCode = errorCode;
+        }
         
-        public BusinessException(string message, Exception innerException) : base(message, innerException) { }
+        public BusinessException(BusinessErrorCode errorCode, string message, Exception innerException) : base(message, innerException) 
+        {
+            ErrorCode = errorCode;
+        }
     }
 }

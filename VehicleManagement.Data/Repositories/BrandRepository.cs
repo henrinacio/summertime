@@ -1,5 +1,6 @@
 ﻿using Npgsql;
 using VehicleManagement.Core.Entities;
+using VehicleManagement.Core.Enums;
 using VehicleManagement.Core.Exceptions;
 using VehicleManagement.Core.Interfaces;
 using VehicleManagement.Data.Connection;
@@ -119,16 +120,16 @@ namespace VehicleManagement.Data.Repositories
 
         private static BusinessException MapPostgresExceptionToBusinessException(PostgresException exception)
         {
-            var message = exception.SqlState switch
+            var (code, message) = exception.SqlState switch
             {
-                PostgresErrorCodes.UniqueViolation => "A brand with this name already exists.",
-                PostgresErrorCodes.NotNullViolation or PostgresErrorCodes.CheckViolation => "Brand name is required.",
-                PostgresErrorCodes.ForeignKeyViolation => "This brand is linked to vehicles and cannot be deleted.",
-                PostgresErrorCodes.StringDataRightTruncation => "Brand name is too long (maximum 100 characters).",
-                _ => "A database error occurred. Please try again.",
+                PostgresErrorCodes.UniqueViolation => (BusinessErrorCode.BrandNameDuplicate, "A brand with this name already exists."),
+                PostgresErrorCodes.NotNullViolation or PostgresErrorCodes.CheckViolation => (BusinessErrorCode.BrandNameRequired, "Brand name is required."),
+                PostgresErrorCodes.ForeignKeyViolation => (BusinessErrorCode.BrandInUse, "This brand is linked to vehicles and cannot be deleted."),
+                PostgresErrorCodes.StringDataRightTruncation => (BusinessErrorCode.BrandNameTooLong, "Brand name is too long (maximum 100 characters)."),
+                _ => (BusinessErrorCode.Unknown, "A database error occurred. Please try again."),
             };
 
-            return new BusinessException(message, exception);
+            return new BusinessException(code, message, exception);
         }
     }
 }

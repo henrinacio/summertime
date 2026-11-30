@@ -1,4 +1,5 @@
 ﻿using VehicleManagement.Core.Entities;
+using VehicleManagement.Core.Enums;
 using VehicleManagement.Core.Exceptions;
 using VehicleManagement.Core.Interfaces;
 
@@ -31,7 +32,7 @@ namespace VehicleManagement.Core.Services
 
             if (!updated)
             {
-                throw new BusinessException(BrandNotFoundMessage);
+                throw new BusinessException(BusinessErrorCode.BrandNotFound, BrandNotFoundMessage);
             }
         }
 
@@ -41,7 +42,7 @@ namespace VehicleManagement.Core.Services
 
             if (!deleted)
             {
-                throw new BusinessException(BrandNotFoundMessage);
+                throw new BusinessException(BusinessErrorCode.BrandNotFound, BrandNotFoundMessage);
             }
         }
 
@@ -63,7 +64,7 @@ namespace VehicleManagement.Core.Services
 
             if (brand.Name.Length == 0)
             {
-                throw new BusinessException(NameRequiredMessage);
+                throw new BusinessException(BusinessErrorCode.BrandNameRequired, NameRequiredMessage);
             }
         }
     }

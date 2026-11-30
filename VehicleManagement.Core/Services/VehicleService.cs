@@ -1,4 +1,5 @@
 ﻿using VehicleManagement.Core.Entities.Vehicles;
+using VehicleManagement.Core.Enums;
 using VehicleManagement.Core.Exceptions;
 using VehicleManagement.Core.Interfaces;
 
@@ -33,7 +34,7 @@ namespace VehicleManagement.Core.Services
 
             if (!updated)
             {
-                throw new BusinessException(VehicleNotFoundMessage);
+                throw new BusinessException(BusinessErrorCode.VehicleNotFound, VehicleNotFoundMessage);
             }
         }
 
@@ -43,7 +44,7 @@ namespace VehicleManagement.Core.Services
 
             if (!deleted)
             {
-                throw new BusinessException(VehicleNotFoundMessage);
+                throw new BusinessException(BusinessErrorCode.VehicleNotFound, VehicleNotFoundMessage);
             }
         }
 
@@ -66,17 +67,17 @@ namespace VehicleManagement.Core.Services
 
             if (vehicle.BrandId <= 0)
             {
-                throw new BusinessException(BrandRequiredMessage);
+                throw new BusinessException(BusinessErrorCode.VehicleBrandRequired, BrandRequiredMessage);
             }
 
             if (vehicle.Model.Length == 0)
             {
-                throw new BusinessException(ModelRequiredMessage);
+                throw new BusinessException(BusinessErrorCode.VehicleModelRequired, ModelRequiredMessage);
             }
 
             if (vehicle.LicensePlate.Length == 0)
             {
-                throw new BusinessException(LicensePlateRequiredMessage);
+                throw new BusinessException(BusinessErrorCode.VehicleLicensePlateRequired, LicensePlateRequiredMessage);
             }
         }
     }
