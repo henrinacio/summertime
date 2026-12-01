@@ -363,3 +363,5 @@ MigrationBackup/
 FodyWeavers.xsd
 
 VehicleManagement.Playground/
+VehicleManagement.UI/appsettings.json
+logs/
